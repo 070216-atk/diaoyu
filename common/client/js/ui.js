@@ -31,12 +31,23 @@ export function showScene(id) {
   });
 }
 
-export function openModal({ title, message, actions = [] }) {
+export function openModal({ title, message, image, actions = [] }) {
   const mask = document.getElementById('modal');
   if (!mask) return;
 
   mask.querySelector('[data-modal-title]').textContent = title;
   mask.querySelector('[data-modal-body]').textContent = message;
+
+  const imageEl = mask.querySelector('[data-modal-image]');
+  if (imageEl) {
+    if (image) {
+      imageEl.src = image;
+      imageEl.hidden = false;
+    } else {
+      imageEl.hidden = true;
+      imageEl.removeAttribute('src');
+    }
+  }
 
   const actionsEl = mask.querySelector('[data-modal-actions]');
   actionsEl.innerHTML = '';

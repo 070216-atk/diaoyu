@@ -17,6 +17,9 @@ app.use('/classmate', express.static(path.join(config.classmateDir, 'client')));
 // 前后端共用的数值数据
 app.use('/data', express.static(path.join(config.commonDir, 'data')));
 
+// 第三方前端依赖：Three.js 通过 importmap 以 /vendor/three/three.module.js 引入
+app.use('/vendor/three', express.static(path.join(config.root, 'node_modules', 'three', 'build')));
+
 app.get('/', (req, res) => res.redirect('/common/index.html'));
 
 // 健康检查

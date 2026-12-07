@@ -6,6 +6,13 @@
   <title>小鸡钓鱼</title>
   <link rel="stylesheet" href="/common/css/style.css">
   <link rel="stylesheet" href="/me/css/me.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -25,17 +32,19 @@
   <main class="stage">
     <section class="scene" data-scene="fishing">
       <div class="pond-wrap">
-        <canvas id="pond" width="760" height="360"></canvas>
+        <canvas id="world"></canvas>
         <div class="pond-hud">
           <span class="hud-chip" id="map-name">村口河湾</span>
           <span class="hud-chip" id="phase-text">点击抛竿开始</span>
         </div>
+        <div class="pond3d-tip" id="enter-tip" hidden>按 E 开始钓鱼</div>
       </div>
 
       <div class="panel">
         <canvas id="tension-canvas" width="700" height="72"></canvas>
         <div class="row">
           <button class="btn primary" id="action-btn">抛竿</button>
+          <button class="btn ghost" id="leave-btn" hidden>收竿离开</button>
           <span class="muted" id="hint">按住按钮或空格收线，张力进入红区会断线</span>
           <span class="spacer"></span>
           <button class="btn ghost" id="dev-equip" hidden>测试满级装备</button>
@@ -48,8 +57,21 @@
     <section class="scene" data-scene="maps" hidden>
       <div class="panel">
         <h2>地图总览</h2>
-        <p class="muted">已解锁地图可自由前往，不消耗体力、无次数限制。</p>
-        <div class="map-grid" id="map-grid"></div>
+        <p class="muted">点开卷轴，指挥小鸡走到想去的钓点，再确认进入。</p>
+        <div class="scroll-stage" id="scroll-stage">
+          <button class="scroll-seal" id="scroll-seal" type="button">
+            <span class="scroll-seal-rod"></span>
+            <span class="scroll-seal-paper">地图卷轴<small>点击展开</small></span>
+            <span class="scroll-seal-rod"></span>
+          </button>
+          <div class="scroll-viewport" id="scroll-viewport" hidden>
+            <div class="scroll-rod"></div>
+            <div class="scroll-paper">
+              <canvas id="scroll-map" width="960" height="480"></canvas>
+            </div>
+            <div class="scroll-rod"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -84,6 +106,7 @@
   <div class="modal-mask" id="modal" hidden>
     <div class="modal">
       <h3 data-modal-title></h3>
+      <img data-modal-image class="modal-image" hidden alt="">
       <p data-modal-body class="muted"></p>
       <div class="row end" data-modal-actions></div>
     </div>
