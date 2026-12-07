@@ -1,0 +1,287 @@
+.pond-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #cfe9ff;
+}
+
+#pond {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pond-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-chip {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #171717;
+}
+
+#tension-canvas {
+  display: block;
+  width: 100%;
+  height: 72px;
+  margin-bottom: 12px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.row.space-between {
+  justify-content: space-between;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.small {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.small-note {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.map-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+}
+
+.map-card.current {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(15, 220, 120, 0.18);
+}
+
+.map-card.locked {
+  background: var(--surface-muted);
+}
+
+.map-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map-card-head strong {
+  font-size: 15px;
+}
+
+.map-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.map-mechanism {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.badge.common {
+  background: #e6f7ee;
+  color: #0a7a45;
+}
+
+.badge.rare {
+  background: #e3f0ff;
+  color: #1d5fbf;
+}
+
+.badge.legendary {
+  background: #fff2cc;
+  color: #8a6100;
+}
+
+.badge.done {
+  background: #e6f7ee;
+  color: #0a7a45;
+}
+
+.filters {
+  margin: 12px 0;
+}
+
+.fish-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.fish-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-muted);
+  flex-wrap: wrap;
+}
+
+.fish-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fish-head .row {
+  margin-left: auto;
+}
+
+.fish-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fish-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.fish-item .btn {
+  margin-left: auto;
+}
+
+.col-map {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.col-map:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.col-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.col-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.col-fish {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.col-fish.locked {
+  background: var(--surface-muted);
+  opacity: 0.72;
+}
+
+.col-name {
+  font-weight: 600;
+}
+
+#modal [data-modal-body] {
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    order: 3;
+    width: 100%;
+  }
+
+  .stage {
+    padding: 12px;
+  }
+
+  .fish-head {
+    align-items: flex-start;
+  }
+}

@@ -26,8 +26,8 @@ app.get('/api/health', (req, res) => {
 
 // ===== 业务路由挂载点 =====
 // 成员 A（你）：钓鱼、仓库、图鉴、地图
-// import meRouter from './me/server/index.js';
-// app.use('/api', meRouter);
+import meRouter from './me/server/index.js';
+app.use('/api', meRouter);
 //
 // 成员 B（同学）：账号、商店、每日访客
 // import classmateRouter from './classmate/server/index.js';

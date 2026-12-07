@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鸡钓鱼</title>
+  <link rel="stylesheet" href="/common/css/style.css">
+  <link rel="stylesheet" href="/me/css/me.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">小鸡钓鱼</div>
+    <nav class="tabs">
+      <button class="tab active" data-scene-tab="fishing">钓鱼</button>
+      <button class="tab" data-scene-tab="maps">地图</button>
+      <button class="tab" data-scene-tab="warehouse">仓库</button>
+      <button class="tab" data-scene-tab="collection">图鉴</button>
+    </nav>
+    <div class="coin-bar">
+      <span class="coin-dot"></span>
+      <span id="coin-value">0</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="scene" data-scene="fishing">
+      <div class="pond-wrap">
+        <canvas id="pond" width="760" height="360"></canvas>
+        <div class="pond-hud">
+          <span class="hud-chip" id="map-name">村口河湾</span>
+          <span class="hud-chip" id="phase-text">点击抛竿开始</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <canvas id="tension-canvas" width="700" height="72"></canvas>
+        <div class="row">
+          <button class="btn primary" id="action-btn">抛竿</button>
+          <span class="muted" id="hint">按住按钮或空格收线，张力进入红区会断线</span>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="dev-equip" hidden>测试满级装备</button>
+          <button class="btn ghost" id="dev-coins" hidden>测试金币 +1000</button>
+        </div>
+        <p class="muted small-note" id="equip-text"></p>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="maps" hidden>
+      <div class="panel">
+        <h2>地图总览</h2>
+        <p class="muted">已解锁地图可自由前往，不消耗体力、无次数限制。</p>
+        <div class="map-grid" id="map-grid"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="warehouse" hidden>
+      <div class="panel">
+        <div class="row space-between">
+          <h2>仓库</h2>
+          <div class="row">
+            <span class="muted" id="wh-summary"></span>
+            <button class="btn" id="sell-all">一键全卖</button>
+          </div>
+        </div>
+        <div class="filters row">
+          <select id="wh-map" class="select"></select>
+          <select id="wh-rarity" class="select"></select>
+          <select id="wh-sort" class="select"></select>
+          <label class="check"><input type="checkbox" id="wh-keep-legendary"> 全卖时保留传说鱼</label>
+        </div>
+        <div id="wh-list"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="collection" hidden>
+      <div class="panel">
+        <h2>图鉴</h2>
+        <p class="muted">首次钓到点亮图鉴，记录累计数量、最重纪录与最高售价。</p>
+        <div id="collection-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-mask" id="modal" hidden>
+    <div class="modal">
+      <h3 data-modal-title></h3>
+      <p data-modal-body class="muted"></p>
+      <div class="row end" data-modal-actions></div>
+    </div>
+  </div>
+
+  <script type="module" src="/me/js/app.js"></script>
+</body>
+</html>

@@ -42,6 +42,15 @@ export class TensionBar {
     this.params.greenMax = Math.min(100, center + half);
   }
 
+  /**
+   * 鱼的挣扎：让张力瞬间上跳，由松手回落自然消化
+   * @param {number} amount 张力增量
+   */
+  disturb(amount) {
+    if (this.status !== 'playing') return;
+    this.tension = Math.min(100, this.tension + amount);
+  }
+
   reset() {
     this.tension = (this.params.greenMin + this.params.greenMax) / 2;
     this.progress = 0;

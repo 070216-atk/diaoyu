@@ -102,6 +102,10 @@ body {
   gap: 16px;
 }
 
+.scene[hidden] {
+  display: none;
+}
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
