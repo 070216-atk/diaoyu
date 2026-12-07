@@ -1,0 +1,297 @@
+{
+  "constants": {
+    "rarityChance": {
+      "common": 0.75,
+      "rare": 0.22,
+      "legendary": 0.03
+    },
+    "visitorCount": 3,
+    "visitorRefreshHour": 0,
+    "tension": {
+      "greenMin": 30,
+      "greenMax": 70,
+      "redMin": 85,
+      "risePerSecond": 25,
+      "fallPerSecond": 18,
+      "progressGreen": 12,
+      "progressYellow": 6,
+      "progressRed": -8,
+      "snapSeconds": 1.5
+    }
+  },
+  "rods": [
+    {
+      "id": "wood",
+      "name": "木竿",
+      "unlock": null,
+      "levelCosts": [30, 60, 100, 150],
+      "greenWidth": 0.4,
+      "reelSpeed": 1.0
+    },
+    {
+      "id": "iron",
+      "name": "铁竿",
+      "unlock": "wood",
+      "levelCosts": [120, 240, 400, 600],
+      "greenWidth": 0.45,
+      "reelSpeed": 1.1
+    },
+    {
+      "id": "silver",
+      "name": "银竿",
+      "unlock": "iron",
+      "levelCosts": [500, 1000, 1800, 2800],
+      "greenWidth": 0.5,
+      "reelSpeed": 1.2
+    },
+    {
+      "id": "gold",
+      "name": "金竿",
+      "unlock": "silver",
+      "levelCosts": [2500, 5000, 8500, 13000],
+      "greenWidth": 0.55,
+      "reelSpeed": 1.35
+    },
+    {
+      "id": "diamond",
+      "name": "钻石竿",
+      "unlock": "gold",
+      "levelCosts": [12000, 24000, 40000, 60000],
+      "greenWidth": 0.6,
+      "reelSpeed": 1.5
+    }
+  ],
+  "chickens": [
+    {
+      "id": "white",
+      "name": "小白鸡",
+      "type": "均衡",
+      "unlock": null,
+      "speed": 1.0,
+      "luck": 1.0,
+      "stamina": 1.0,
+      "levelCosts": [20, 40, 70, 100]
+    },
+    {
+      "id": "black",
+      "name": "小黑鸡",
+      "type": "速度型",
+      "unlock": "white",
+      "speed": 1.15,
+      "luck": 0.95,
+      "stamina": 0.95,
+      "levelCosts": [80, 160, 270, 400]
+    },
+    {
+      "id": "yellow",
+      "name": "小黄鸡",
+      "type": "幸运型",
+      "unlock": "black",
+      "speed": 0.95,
+      "luck": 1.2,
+      "stamina": 0.95,
+      "levelCosts": [330, 660, 1200, 1800]
+    },
+    {
+      "id": "flower",
+      "name": "小花鸡",
+      "type": "体力型",
+      "unlock": "yellow",
+      "speed": 0.95,
+      "luck": 0.95,
+      "stamina": 1.2,
+      "levelCosts": [1600, 3200, 5500, 8500]
+    },
+    {
+      "id": "golden",
+      "name": "小金鸡",
+      "type": "全能型",
+      "unlock": "flower",
+      "speed": 1.1,
+      "luck": 1.1,
+      "stamina": 1.1,
+      "levelCosts": [8000, 16000, 26000, 40000]
+    }
+  ],
+  "animals": [
+    {
+      "id": "otter",
+      "name": "水獭",
+      "trait": "幸运高",
+      "demandRarity": "rare",
+      "rewardType": "coins",
+      "rewardMultiplier": 3,
+      "luckBoost": 0.5,
+      "desc": "想要稀有鱼，给 3 倍金币；借用它钓鱼时稀有率 +50%"
+    },
+    {
+      "id": "egret",
+      "name": "白鹭",
+      "trait": "必钓",
+      "demandRarity": "common",
+      "rewardType": "borrow",
+      "guaranteedCatch": true,
+      "desc": "交付后可借用它钓一次，必定上钩"
+    },
+    {
+      "id": "owl",
+      "name": "猫头鹰",
+      "trait": "指定抓鱼",
+      "demandRarity": "common",
+      "rewardType": "instant",
+      "desc": "直接送来一条指定鱼，可能为稀有鱼"
+    },
+    {
+      "id": "fox",
+      "name": "狐狸",
+      "trait": "商人",
+      "demandRarity": "rare",
+      "rewardType": "coins",
+      "rewardMultiplier": 5,
+      "desc": "想要高价鱼，给 5 倍金币"
+    },
+    {
+      "id": "raccoon",
+      "name": "浣熊",
+      "trait": "捡漏",
+      "demandRarity": "common",
+      "rewardType": "borrow",
+      "guaranteedCatch": false,
+      "desc": "想要常见鱼，可借用它钓鱼一次"
+    },
+    {
+      "id": "panda",
+      "name": "熊猫",
+      "trait": "大胃王",
+      "demandRarity": "common",
+      "requireCount": 3,
+      "rewardType": "coins",
+      "rewardMultiplier": 4,
+      "desc": "同种 3 条，给大额金币"
+    },
+    {
+      "id": "frog",
+      "name": "青蛙",
+      "trait": "钓手",
+      "demandRarity": "common",
+      "rewardType": "borrow",
+      "luckBoost": 0.3,
+      "desc": "想要指定鱼，可借用它钓鱼一次，幸运 +30%"
+    },
+    {
+      "id": "hedgehog",
+      "name": "刺猬",
+      "trait": "收藏家",
+      "demandRarity": "any",
+      "rewardType": "instant",
+      "desc": "想要图鉴未收录的鱼，回赠一条未收录鱼"
+    }
+  ],
+  "maps": [
+    {
+      "id": "river",
+      "name": "村口河湾",
+      "difficulty": 0.8,
+      "reactionWindowMs": 1000,
+      "unlock": { "coins": 0, "rod": null },
+      "mechanism": "无特殊机制，新手适应，基本不会断线",
+      "fish": [
+        { "id": "small_crucian", "name": "小鲫鱼", "rarity": "common", "basePrice": 3, "minWeight": 50, "maxWeight": 200, "pricePerGram": 0.02 },
+        { "id": "loach", "name": "泥鳅", "rarity": "common", "basePrice": 3, "minWeight": 20, "maxWeight": 80, "pricePerGram": 0.03 },
+        { "id": "minnow", "name": "麦穗鱼", "rarity": "common", "basePrice": 3, "minWeight": 30, "maxWeight": 100, "pricePerGram": 0.03 },
+        { "id": "sharpbelly", "name": "白条", "rarity": "common", "basePrice": 4, "minWeight": 40, "maxWeight": 150, "pricePerGram": 0.03 },
+        { "id": "small_carp", "name": "小鲤鱼", "rarity": "common", "basePrice": 5, "minWeight": 100, "maxWeight": 400, "pricePerGram": 0.02 },
+        { "id": "river_shrimp", "name": "河虾", "rarity": "common", "basePrice": 3, "minWeight": 10, "maxWeight": 50, "pricePerGram": 0.04 },
+        { "id": "grass_carp", "name": "草鱼", "rarity": "common", "basePrice": 6, "minWeight": 200, "maxWeight": 800, "pricePerGram": 0.015 },
+        { "id": "redtail_carp", "name": "红尾鲤鱼", "rarity": "rare", "basePrice": 12, "minWeight": 300, "maxWeight": 900, "pricePerGram": 0.03 },
+        { "id": "black_carp", "name": "青鱼", "rarity": "rare", "basePrice": 15, "minWeight": 500, "maxWeight": 1500, "pricePerGram": 0.025 },
+        { "id": "bighead_carp", "name": "花鲢", "rarity": "rare", "basePrice": 16, "minWeight": 600, "maxWeight": 1800, "pricePerGram": 0.025 },
+        { "id": "river_koi", "name": "河神锦鲤", "rarity": "legendary", "basePrice": 30, "minWeight": 1000, "maxWeight": 3000, "pricePerGram": 0.04 }
+      ]
+    },
+    {
+      "id": "lake",
+      "name": "青石湖泊",
+      "difficulty": 1.0,
+      "reactionWindowMs": 900,
+      "unlock": { "coins": 500, "rod": "iron" },
+      "mechanism": "雨天：稀有鱼概率 +50%",
+      "fish": [
+        { "id": "silver_carp", "name": "白鲢", "rarity": "common", "basePrice": 8, "minWeight": 200, "maxWeight": 700, "pricePerGram": 0.02 },
+        { "id": "crucian", "name": "鲫鱼", "rarity": "common", "basePrice": 8, "minWeight": 150, "maxWeight": 500, "pricePerGram": 0.025 },
+        { "id": "bream", "name": "鳊鱼", "rarity": "common", "basePrice": 9, "minWeight": 200, "maxWeight": 600, "pricePerGram": 0.025 },
+        { "id": "mud_carp", "name": "鲮鱼", "rarity": "common", "basePrice": 10, "minWeight": 200, "maxWeight": 700, "pricePerGram": 0.025 },
+        { "id": "yellow_catfish", "name": "黄颡鱼", "rarity": "common", "basePrice": 11, "minWeight": 100, "maxWeight": 400, "pricePerGram": 0.04 },
+        { "id": "catfish", "name": "鲶鱼", "rarity": "common", "basePrice": 12, "minWeight": 400, "maxWeight": 1500, "pricePerGram": 0.02 },
+        { "id": "mandarin_fish", "name": "鳜鱼", "rarity": "common", "basePrice": 14, "minWeight": 300, "maxWeight": 1000, "pricePerGram": 0.035 },
+        { "id": "silver_koi", "name": "银鲤", "rarity": "rare", "basePrice": 25, "minWeight": 500, "maxWeight": 1500, "pricePerGram": 0.035 },
+        { "id": "snakehead", "name": "黑鱼", "rarity": "rare", "basePrice": 28, "minWeight": 600, "maxWeight": 2000, "pricePerGram": 0.03 },
+        { "id": "largemouth_bass", "name": "大嘴鲈", "rarity": "rare", "basePrice": 30, "minWeight": 500, "maxWeight": 1800, "pricePerGram": 0.035 },
+        { "id": "moon_mandarin", "name": "月影白鳜", "rarity": "legendary", "basePrice": 60, "minWeight": 1000, "maxWeight": 3000, "pricePerGram": 0.05 }
+      ]
+    },
+    {
+      "id": "bay",
+      "name": "咸风海湾",
+      "difficulty": 1.2,
+      "reactionWindowMs": 800,
+      "unlock": { "coins": 3000, "rod": "silver" },
+      "mechanism": "潮汐：每 60 秒涨落，涨潮时大鱼更多",
+      "fish": [
+        { "id": "sardine", "name": "沙丁鱼", "rarity": "common", "basePrice": 25, "minWeight": 50, "maxWeight": 200, "pricePerGram": 0.15 },
+        { "id": "yellow_croaker", "name": "小黄鱼", "rarity": "common", "basePrice": 28, "minWeight": 100, "maxWeight": 400, "pricePerGram": 0.12 },
+        { "id": "hairtail", "name": "带鱼", "rarity": "common", "basePrice": 30, "minWeight": 300, "maxWeight": 1200, "pricePerGram": 0.08 },
+        { "id": "pomfret", "name": "鲳鱼", "rarity": "common", "basePrice": 32, "minWeight": 300, "maxWeight": 1000, "pricePerGram": 0.09 },
+        { "id": "sea_bass", "name": "海鲈", "rarity": "common", "basePrice": 35, "minWeight": 500, "maxWeight": 2000, "pricePerGram": 0.06 },
+        { "id": "squid", "name": "鱿鱼", "rarity": "common", "basePrice": 35, "minWeight": 300, "maxWeight": 1500, "pricePerGram": 0.07 },
+        { "id": "grouper", "name": "石斑鱼", "rarity": "common", "basePrice": 40, "minWeight": 800, "maxWeight": 3000, "pricePerGram": 0.05 },
+        { "id": "tuna", "name": "金枪鱼", "rarity": "rare", "basePrice": 70, "minWeight": 3000, "maxWeight": 15000, "pricePerGram": 0.03 },
+        { "id": "swordfish", "name": "剑鱼", "rarity": "rare", "basePrice": 80, "minWeight": 2000, "maxWeight": 8000, "pricePerGram": 0.04 },
+        { "id": "bluefin_tuna", "name": "蓝鳍鲔", "rarity": "rare", "basePrice": 90, "minWeight": 5000, "maxWeight": 20000, "pricePerGram": 0.025 },
+        { "id": "tide_dragon", "name": "潮汐龙王", "rarity": "legendary", "basePrice": 180, "minWeight": 10000, "maxWeight": 40000, "pricePerGram": 0.02 }
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "幽蓝深海",
+      "difficulty": 1.4,
+      "reactionWindowMs": 700,
+      "unlock": { "coins": 15000, "rod": "gold" },
+      "mechanism": "黑暗：咬钩反应窗口再缩短 30%",
+      "fish": [
+        { "id": "lanternfish", "name": "灯笼鱼", "rarity": "common", "basePrice": 90, "minWeight": 50, "maxWeight": 200, "pricePerGram": 0.8 },
+        { "id": "deep_cod", "name": "深海鳕", "rarity": "common", "basePrice": 100, "minWeight": 1000, "maxWeight": 4000, "pricePerGram": 0.08 },
+        { "id": "anglerfish", "name": "鮟鱇鱼", "rarity": "common", "basePrice": 110, "minWeight": 800, "maxWeight": 3000, "pricePerGram": 0.1 },
+        { "id": "giant_squid", "name": "巨型鱿", "rarity": "common", "basePrice": 120, "minWeight": 2000, "maxWeight": 8000, "pricePerGram": 0.06 },
+        { "id": "chimaera", "name": "银鲛", "rarity": "common", "basePrice": 130, "minWeight": 1000, "maxWeight": 5000, "pricePerGram": 0.07 },
+        { "id": "gulper_eel", "name": "吞噬鳗", "rarity": "common", "basePrice": 140, "minWeight": 500, "maxWeight": 2000, "pricePerGram": 0.15 },
+        { "id": "oarfish", "name": "皇带鱼", "rarity": "common", "basePrice": 150, "minWeight": 3000, "maxWeight": 10000, "pricePerGram": 0.05 },
+        { "id": "ghost_shark", "name": "幽灵鲨", "rarity": "rare", "basePrice": 250, "minWeight": 5000, "maxWeight": 15000, "pricePerGram": 0.05 },
+        { "id": "abyss_mouth", "name": "深渊巨口", "rarity": "rare", "basePrice": 280, "minWeight": 3000, "maxWeight": 12000, "pricePerGram": 0.06 },
+        { "id": "dragon_fish", "name": "龙鱼", "rarity": "rare", "basePrice": 300, "minWeight": 2000, "maxWeight": 9000, "pricePerGram": 0.08 },
+        { "id": "abyss_lord", "name": "深渊之主", "rarity": "legendary", "basePrice": 600, "minWeight": 20000, "maxWeight": 60000, "pricePerGram": 0.02 }
+      ]
+    },
+    {
+      "id": "realm",
+      "name": "星落秘境",
+      "difficulty": 1.6,
+      "reactionWindowMs": 600,
+      "unlock": { "coins": 80000, "rod": "diamond" },
+      "mechanism": "夜光：夜间稀有鱼概率翻倍",
+      "fish": [
+        { "id": "star_stripe", "name": "星纹鱼", "rarity": "common", "basePrice": 350, "minWeight": 50, "maxWeight": 300, "pricePerGram": 2.5 },
+        { "id": "moon_bream", "name": "月光鲷", "rarity": "common", "basePrice": 400, "minWeight": 200, "maxWeight": 800, "pricePerGram": 1.5 },
+        { "id": "rainbow_ray", "name": "幻彩鳐", "rarity": "common", "basePrice": 450, "minWeight": 1000, "maxWeight": 4000, "pricePerGram": 0.25 },
+        { "id": "cloud_carp", "name": "云纹鲤", "rarity": "common", "basePrice": 500, "minWeight": 800, "maxWeight": 3000, "pricePerGram": 0.3 },
+        { "id": "thunder_catfish", "name": "雷鸣鲶", "rarity": "common", "basePrice": 550, "minWeight": 1500, "maxWeight": 5000, "pricePerGram": 0.25 },
+        { "id": "sunset_bass", "name": "霞光鲈", "rarity": "common", "basePrice": 600, "minWeight": 1200, "maxWeight": 4500, "pricePerGram": 0.25 },
+        { "id": "galaxy_eel", "name": "银河鳗", "rarity": "common", "basePrice": 650, "minWeight": 500, "maxWeight": 2500, "pricePerGram": 0.4 },
+        { "id": "meteor_dragon", "name": "星陨龙鱼", "rarity": "rare", "basePrice": 1000, "minWeight": 5000, "maxWeight": 20000, "pricePerGram": 0.15 },
+        { "id": "aurora_sturgeon", "name": "极光鲟", "rarity": "rare", "basePrice": 1200, "minWeight": 8000, "maxWeight": 25000, "pricePerGram": 0.12 },
+        { "id": "skywhale", "name": "天穹鲸", "rarity": "rare", "basePrice": 1300, "minWeight": 15000, "maxWeight": 40000, "pricePerGram": 0.08 },
+        { "id": "starfall_god", "name": "星落神鱼", "rarity": "legendary", "basePrice": 2800, "minWeight": 30000, "maxWeight": 80000, "pricePerGram": 0.04 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鸡钓鱼 · 公共底座</title>
+  <link rel="stylesheet" href="/common/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">小鸡钓鱼</div>
+    <nav class="tabs">
+      <button class="tab active" data-scene-tab="home">公共底座</button>
+      <button class="tab" data-scene-tab="demo">组件演示</button>
+    </nav>
+    <div class="coin-bar">
+      <span class="coin-dot"></span>
+      <span id="coin-value">0</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="scene" data-scene="home">
+      <div class="panel">
+        <h1>公共底座已就绪</h1>
+        <p class="muted">前后端骨架、数据库、登录中间件、共用数值与组件都已准备好，两个成员可以开始各自模块。</p>
+        <div class="stats" id="stats">
+          <div class="stat"><span class="stat-value">-</span><span class="stat-label">地图</span></div>
+          <div class="stat"><span class="stat-value">-</span><span class="stat-label">鱼种</span></div>
+          <div class="stat"><span class="stat-value">-</span><span class="stat-label">鱼竿</span></div>
+          <div class="stat"><span class="stat-value">-</span><span class="stat-label">小鸡</span></div>
+          <div class="stat"><span class="stat-value">-</span><span class="stat-label">访客动物</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>模块归属</h2>
+        <div class="owner-grid">
+          <div class="owner-card">
+            <h3>common/</h3>
+            <p class="muted">公共：配置、数据库、鉴权、数值、组件、样式</p>
+          </div>
+          <div class="owner-card">
+            <h3>me/</h3>
+            <p class="muted">你：钓鱼核心、仓库图鉴、地图难度</p>
+          </div>
+          <div class="owner-card">
+            <h3>classmate/</h3>
+            <p class="muted">同学：账号、商店升级、每日访客</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="demo" hidden>
+      <div class="panel">
+        <h2>通用组件</h2>
+        <div class="row">
+          <button class="btn primary" id="demo-add-coin">金币 +10</button>
+          <button class="btn" id="demo-open-modal">打开弹窗</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>拉力条组件</h2>
+        <p class="muted">按住按钮或空格收线，张力进入红区会断线。</p>
+        <canvas id="tension-canvas" width="560" height="72"></canvas>
+        <div class="row">
+          <button class="btn primary" id="hold-btn">按住收线</button>
+          <button class="btn" id="reset-btn">重置</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-mask" id="modal" hidden>
+    <div class="modal">
+      <h3 data-modal-title></h3>
+      <p data-modal-body class="muted"></p>
+      <div class="row end" data-modal-actions></div>
+    </div>
+  </div>
+
+  <script type="module" src="/common/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "chicken-fishing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "小鸡钓鱼 - 前后端联机休闲钓鱼游戏",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
